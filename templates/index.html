@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Excel Search System</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f1f3f6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 95%;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        input[type="file"], input[type="text"] {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            min-width: 250px;
+        }
+
+        button {
+            padding: 10px 18px;
+            border-radius: 6px;
+            border: none;
+            background: #007bff;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .download-btn {
+            background: #28a745;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background: white;
+            font-size: 14px;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .section-title {
+            margin: 10px 0;
+            color: #333;
+        }
+
+        .table-wrapper {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Excel Search System</h1>
+
+    <!-- Upload Form -->
+    <div class="card">
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-row">
+                <input type="file" name="file" required>
+                <button type="submit">Upload File</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Search Form -->
+    <div class="card">
+        <form method="POST">
+            <div class="form-row">
+                <input type="text" name="search_id" placeholder="Enter ID to search">
+                <button type="submit">Search</button>
+            </div>
+        </form>
+    </div>
+
+    {% if tables %}
+    <h3 class="section-title">All Data</h3>
+    <div class="card table-wrapper">
+        {{ tables|safe }}
+    </div>
+    {% endif %}
+
+    {% if filtered %}
+    <h3 class="section-title">Search Result</h3>
+    <div class="card table-wrapper">
+        {{ filtered|safe }}
+
+        <form method="POST" action="/download" style="margin-top:10px;">
+            <button type="submit" class="download-btn">Download Result</button>
+        </form>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
